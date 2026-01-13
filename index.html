@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПУТЬ ВДАЛЬПЕДАЛЬ</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1a2a1a, #1e3b1e, #224522);
+      color: #e0ffe0;
+      font-family: 'VT323', monospace;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.4rem;
+      transition: background 0.8s ease;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+    .screen {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .glow {
+      text-shadow: 0 0 8px #00ffaa, 0 0 15px #00cc88;
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.9; }
+      to { opacity: 1; }
+    }
+
+    .character {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 255, 170, 0.4);
+    }
+
+    .btn {
+      background: rgba(10, 40, 20, 0.6);
+      color: #ffffff;
+      border: 2px solid #00ffaa;
+      border-radius: 12px;
+      padding: 12px 24px;
+      margin: 10px;
+      font-family: 'VT323', monospace;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 8px rgba(0, 255, 170, 0.3);
+      width: 90%;
+      max-width: 300px;
+    }
+
+    .btn:hover {
+      background: rgba(0, 255, 170, 0.2);
+      color: white;
+      box-shadow: 0 0 15px rgba(0, 255, 170, 0.5);
+    }
+
+    /* Фоны */
+    .cave-bg { background: linear-gradient(135deg, #1a1515, #2a1a1a, #3a2525) !important; }
+    .portal-bg { background: linear-gradient(135deg, #2a0a4a, #3a1a5a, #4a2a6a) !important; }
+    .music-bg { background: linear-gradient(135deg, #3a1a3a, #4a1a4a, #5a2a5a) !important; }
+    .chat-bg { background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #2a2a2a) !important; }
+
+    .container {
+      max-width: 90%;
+      padding: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .btn {
+        font-size: 1.1rem;
+        padding: 10px 20px;
+      }
+      .character {
+        width: 150px;
+        height: 150px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      p {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Анимация входа */
+    .fade-in {
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { transform: scale(0.8); opacity: 0; filter: blur(5px); }
+      70% { transform: scale(1.05); opacity: 1; filter: blur(0); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Комната 0: НАЧАЛО -->
+  <div id="room0" class="screen active">
+    <div class="container fade-in">
+      <div class="character">
+        <img src="https://i.postimg.cc/pVFRKjgL/ah5u62.gif" alt="Ты" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ПУТЬ ВДАЛЬПЕДАЛЬ</h1>
+      <p>Ты проснулся внутри стрима...<br>Вокруг — глюки, порталы и тишина.<br>Что делать?</p>
+      <button class="btn" onclick="goToRoom('room1')">🔮 Вперёд</button>
+      <button class="btn" onclick="goToRoom('room10')">🎧 Слушать</button>
+      <button class="btn" onclick="goToRoom('room17')">🤫 Спрятаться</button>
+    </div>
+  </div>
+
+  <!-- Комната 1: Туманный проход -->
+  <div id="room1" class="screen">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/pVFRKjgL/ah5u62.gif" alt="Ты" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ТУМАННЫЙ ПРОХОД</h1>
+      <p>Ты шагаешь вперёд...<br>Туман сгущается. Где-то слышен смех алгоритма.</p>
+      <button class="btn" onclick="goToRoom('room2')">👣 Идти по следам</button>
+      <button class="btn" onclick="goToRoom('room11')">🔦 Включить фонарь</button>
+      <button class="btn" onclick="goToRoom('room0')">🔙 Назад</button>
+    </div>
+  </div>
+
+  <!-- Комната 2: Портал в Энде -->
+  <div id="room2" class="screen portal-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/k5C23NLC/1768236492.png" alt="Портал Энда" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ПОРТАЛ ЭНДА</h1>
+      <p>Перед тобой мерцающий портал.<br>Он ведёт... куда-то.<br>Но ты чувствуешь: это ловушка.</p>
+      <button class="btn" onclick="goToRoom('room3')">🌀 Прыгнуть в портал</button>
+      <button class="btn" onclick="goToRoom('room18')">🔍 Осмотреться</button>
+      <button class="btn" onclick="goToRoom('room1')">🔙 Назад</button>
+    </div>
+  </div>
+
+  <!-- Комната 3: Пустота -->
+  <div id="room3" class="screen portal-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/s29dq5Rz/1768237350.png" alt="Пустота" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ПУСТОТА</h1>
+      <p>Портал завёл тебя в пустоту...<br>Но вдалеке — мигает свет.</p>
+      <button class="btn" onclick="goToRoom('room2')">🔙 Вернуться</button>
+    </div>
+  </div>
+
+  <!-- Комната 10: Музыкальная комната -->
+  <div id="room10" class="screen music-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/Y9SNJMBn/1768230345-Photoroom.png" alt="Музыкальный дух" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">МУЗЫКАЛЬНАЯ КОМНАТА</h1>
+      <p>Звук — это ключ.<br>Но что он открывает?</p>
+      <button class="btn" onclick="goToRoom('room11')">🎧 Включить трек</button>
+      <button class="btn" onclick="goToRoom('room12')">📻 Найти частоту</button>
+      <button class="btn" onclick="goToRoom('room0')">🔙 Назад</button>
+    </div>
+  </div>
+
+  <!-- Комната 11: Стрим-студия -->
+  <div id="room11" class="screen">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/D0XVyjwR/1768311006.png" alt="Стрим-студия" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">СТРИМ-СТУДИЯ</h1>
+      <p>Ты в своей студии.<br>На экране — 0 зрителей.<br>Но ты продолжаешь...</p>
+      <button class="btn" onclick="getFragment('like')">
+        🎚️ Включить
+      </button>
+      <button class="btn" onclick="goToRoom('room1')">
+        🔙 Уйти
+      </button>
+    </div>
+  </div>
+
+  <!-- Комната 12: Радио + Фиксаю -->
+  <div id="room12" class="screen music-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/3RWVtKzf/1768311992.png" alt="Радио + Фиксаю" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">РАДИО ЭФИР</h1>
+      <p>Радио ловит только шум...<br>Но в нём — голос Фиксаю:<br>«Ты почти нашёл первый фрагмент».</p>
+      <button class="btn" onclick="getFragment('like')">
+        💡 Получить фрагмент
+      </button>
+      <button class="btn" onclick="goToRoom('room10')">
+        🔙 Назад
+      </button>
+    </div>
+  </div>
+
+  <!-- Комната 17: Тайник в чате -->
+  <div id="room17" class="screen chat-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/Y9JLvcjd/1768230547-Photoroom.png" alt="Теневой фанат" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ТАЙНИК В ЧАТЕ</h1>
+      <p>Ты в чате.<br>Здесь шепчутся фанаты... и алгоритм.</p>
+      <button class="btn" onclick="goToRoom('room18')">💬 Написать "/help"</button>
+      <button class="btn" onclick="goToRoom('room19')">👀 Скрыться</button>
+      <button class="btn" onclick="goToRoom('room0')">🔙 Назад</button>
+    </div>
+  </div>
+
+  <!-- Комната 18: Секретный путь -->
+  <div id="room18" class="screen chat-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/fThy0fTx/1768236646.png" alt="Секретный путь" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">СЕКРЕТНЫЙ ПУТЬ</h1>
+      <p>Ты нашёл скрытый туннель.<br>Он ведёт... к Меллстрой?</p>
+      <button class="btn" onclick="goToRoom('room14')">🚪 Открыть дверь</button>
+      <button class="btn" onclick="goToRoom('room2')">🔙 Вернуться</button>
+    </div>
+  </div>
+
+  <!-- Комната 19: Глаза алгоритма -->
+  <div id="room19" class="screen chat-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/tRxmJmbC/1768312356.png" alt="Глаза алгоритма" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ТИШИНА АЛГОРИТМА</h1>
+      <p>Ты исчез.<br>Но из темноты — смотрят глаза.<br>«Ты не можешь убежать», — шепчет голос.</p>
+      <button class="btn" onclick="getFragment('subscribe')">
+        🎯 Получить фрагмент
+      </button>
+      <button class="btn" onclick="goToRoom('room17')">
+        🔙 Вернуться
+      </button>
+    </div>
+  </div>
+
+  <!-- Комната 14: Логово Меллстрой -->
+  <div id="room14" class="screen music-bg">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/5tyXp9C7/mel-Photoroom.png" alt="Меллстрой" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ЛОГОВО МЕЛЛСТРОЙ</h1>
+      <p>Он стоит среди неона.<br>«Ты почти выбрался, — говорит он. — Но не забудь подписаться».</p>
+      <button class="btn" onclick="getFragment('shard')">
+        💎 Получить фрагмент
+      </button>
+      <button class="btn" onclick="goToRoom('room18')">
+        🔙 Назад
+      </button>
+    </div>
+  </div>
+
+  <!-- Комната FINAL: ФИНАЛ — ПОДПИСКА НА YOUTUBE -->
+  <div id="roomFinal" class="screen">
+    <div class="container">
+      <div class="character">
+        <img src="https://i.postimg.cc/5tyXp9C7/mel-Photoroom.png" alt="Меллстрой" style="width:100%; height:auto;">
+      </div>
+      <h1 class="glow">ФИНАЛ ПУТИ</h1>
+      <p>Ты собрал все три фрагмента!<br>Алгоритм разрушен.<br>Но чтобы вернуться в реальный мир — нужно одно:</p>
+      <button class="btn" onclick="window.open('https://www.youtube.com/channel/UC4cISq5GX91JN5mjV2STXSg?sub_confirmation=1', '_blank')">
+        📺 ПОДПИСАТЬСЯ НА YOUTUBE
+      </button>
+      <button class="btn" onclick="alert('Ты сделал всё, что мог. Спасибо за игру!')">
+        💖 Благодарю
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let fragments = { like: false, subscribe: false, shard: false };
+
+    function goToRoom(roomId) {
+      // Убираем активность со всех комнат
+      document.querySelectorAll('.screen').forEach(el => {
+        el.classList.remove('active');
+        const container = el.querySelector('.container');
+        if (container) {
+          container.classList.remove('fade-in');
+        }
+      });
+
+      // Через короткую задержку — показ новой комнаты
+      setTimeout(() => {
+        const room = document.getElementById(roomId);
+        if (room) {
+          room.classList.add('active');
+          const container = room.querySelector('.container');
+          if (container) {
+            container.classList.add('fade-in');
+          }
+
+          // Смена фона
+          const body = document.body;
+          body.className = '';
+          if (['room1','room2','room3'].includes(roomId)) {
+            body.classList.add('cave-bg');
+          } else if (['room10','room11','room12','room14'].includes(roomId)) {
+            body.classList.add('music-bg');
+          } else if (['room17','room18','room19'].includes(roomId)) {
+            body.classList.add('chat-bg');
+          }
+
+          // Проверка финала
+          if (fragments.like && fragments.subscribe && fragments.shard && roomId !== 'roomFinal') {
+            setTimeout(() => {
+              alert('✨ Все фрагменты собраны! Переход к финалу...');
+              goToRoom('roomFinal');
+            }, 500);
+          }
+        }
+      }, 300);
+    }
+
+    function getFragment(fragmentType) {
+      if (!fragments[fragmentType]) {
+        fragments[fragmentType] = true;
+        const names = { like: 'ЛАЙКА', subscribe: 'ПОДПИСКИ', shard: 'ШАРДА' };
+        alert(`Ты получил ФРАГМЕНТ ${names[fragmentType]}!`);
+      } else {
+        alert('Ты уже имеешь этот фрагмент.');
+      }
+    }
+  </script>
+</body>
+</html>
